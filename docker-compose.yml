@@ -1,7 +1,7 @@
 services:
   gnu-ftp:
     image: httpd:2.4-alpine
-    container_name: ftp-size
+    container_name: ftp-site
     ports:
       - "80:80"
     volumes:

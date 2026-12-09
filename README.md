@@ -24,7 +24,7 @@ Switch branches first, then edit content.
 1. Copy or clone the template and checkout other branch:
 
    ```sh
-   git clone <your-repo-url>
+   git clone https://github.com/touero/ftp-site.git
    cd ftp-site
    git checkout -b deploy
    ```
