@@ -1,0 +1,19 @@
+services:
+  gnu-ftp:
+    image: httpd:2.4-alpine
+    container_name: ftp-size
+    ports:
+      - "80:80"
+    volumes:
+      - ./public:/usr/local/apache2/htdocs
+      - ./httpd-autoindex.conf:/usr/local/apache2/conf/extra/my-autoindex.conf
+    command: >
+      sh -c "
+      sed -i 's/^#LoadModule autoindex_module/LoadModule autoindex_module/' /usr/local/apache2/conf/httpd.conf &&
+      sed -i 's/^#LoadModule alias_module/LoadModule alias_module/' /usr/local/apache2/conf/httpd.conf &&
+      sed -i 's|^#Include conf/extra/httpd-autoindex.conf|Include conf/extra/httpd-autoindex.conf|' /usr/local/apache2/conf/httpd.conf &&
+      echo 'Include conf/extra/my-autoindex.conf' >> /usr/local/apache2/conf/httpd.conf &&
+      httpd-foreground
+      "
+    restart: unless-stopped
+
